@@ -144,9 +144,9 @@ try:
                                     # Duracao da Bateria = ((Ampere-Hora da Bateria * Tensão da Bateria em V * fator_conversao) / Consumo em Watts) * 3600
                                     #pkt["autonomia"] = (ah / pkt["amperagem_saida"]) * 3600
                                     if (pkt["potencia_aparente_atual"] > 0):
-                                        pkt["autonomia"] = ((config.ah * config.tensao_bateria * config.fator_conversao) / pkt["potencia_aparente_atual"]) * 3600
+                                        pkt["autonomia"] = (((config.ah * config.tensao_bateria * config.fator_conversao) / pkt["potencia_aparente_atual"]) * 3600) * pkt["numero_baterias"]
                                     else:
-                                        pkt["autonomia"] = ((config.ah * config.tensao_bateria * config.fator_conversao)) * 3600
+                                        pkt["autonomia"] = (((config.ah * config.tensao_bateria * config.fator_conversao)) * 3600) * pkt["numero_baterias"]
                                     if (pkt["valores_status"]["modo_bateria"] == 'S'):
                                         pkt["sautonomia"] = segundos_para_tempo(pkt["autonomia"])
                                     else:
